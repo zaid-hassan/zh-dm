@@ -41,7 +41,6 @@ export const SOCIALS = {
 
 export const NAV_LINKS = [
   { title: "Work", href: "/work" },
-  { title: "Insights", href: "/insights" },
   { title: "About", href: "/about" },
   { title: "Contact", href: "/contact" },
 ] as const;

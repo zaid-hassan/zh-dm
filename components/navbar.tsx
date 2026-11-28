@@ -31,9 +31,11 @@ export const Navbar = () => {
             </span>
           </div>
         </motion.div>
-        <h1 className="text-foreground text-xl font-medium tracking-tight md:text-2xl">
-          {PERSONAL_INFO.name}
-        </h1>
+        <Link to="/" className="hover:opacity-80 transition-opacity">
+          <h1 className="text-foreground text-xl font-medium tracking-tight md:text-2xl">
+            {PERSONAL_INFO.name}
+          </h1>
+        </Link>
       </div>
       <div className="flex items-center gap-4">
         {NAV_LINKS.map((link) => {

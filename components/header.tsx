@@ -1,10 +1,12 @@
 import React from "react";
-import { LinkPreview } from "./link-preview";
 import { SOCIALS } from "@/lib/site";
 
 export const Header = () => {
   return (
-    <div>
+    <header className="pt-10">
+      <h1 className="text-foreground text-3xl font-bold tracking-tight">
+        <a href="/">Zaid Hassan</a>
+      </h1>
       <p className="text-foreground pt-4 text-base text-pretty">
         I'm a digital marketing professional based in Ranchi, specializing in
         performance marketing, customer acquisition, and social media management.
@@ -22,6 +24,6 @@ export const Header = () => {
         </a>
         .
       </p>
-    </div>
+    </header>
   );
 };

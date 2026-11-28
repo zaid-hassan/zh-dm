@@ -41,7 +41,7 @@ function SponsorsPage() {
           <CopyEmailInline>my email</CopyEmailInline>.
         </div>
         <DottedSeparator className="my-8" />
-        <Reach youtube={null} />
+        <Reach />
         <DottedSeparator className="my-8" />
         <Focus />
         <DottedSeparator className="my-8" />

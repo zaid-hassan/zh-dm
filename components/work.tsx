@@ -7,6 +7,7 @@ import {
 import { Box } from "./box";
 import { Subheading } from "./subheading";
 import { cn } from "@/lib/utils";
+import Container from "./container";
 import { getAllCaseStudies, getCaseStudy } from "@/lib/work";
 
 export const LogoSVGNew = ({ className }: { className?: string }) => {
@@ -149,25 +150,23 @@ export const Work = () => {
   const [open, setOpen] = useState<string | null>(null);
 
   return (
-    <section>
-      <Subheading>Things I do</Subheading>
-      <ul className="mt-4 flex flex-col gap-2 md:gap-1">
-        {workItems.map((item) => (
-          <WorkRow
-            key={item.href}
-            item={item}
-            open={open === item.href}
-            onToggle={() =>
-              setOpen((current) => (current === item.href ? null : item.href))
-            }
-          />
-        ))}
-
-        {open && getAllCaseStudies().map((cs) => (
-          <CaseStudyExpandable caseStudy={cs} open={open === cs.slug} onToggle={() => setOpen((c) => (c === cs.slug ? null : cs.slug))} />
-        ))}
-      </ul>
-    </section>
+    <Container>
+      <section>
+        <Subheading>Things I do</Subheading>
+        <ul className="mt-4 flex flex-col gap-2 md:gap-1">
+          {workItems.map((item) => (
+            <WorkRow
+              key={item.href}
+              item={item}
+              open={open === item.href}
+              onToggle={() =>
+                setOpen((current) => (current === item.href ? null : item.href))
+              }
+            />
+          ))}
+        </ul>
+      </section>
+    </Container>
   );
 };
 

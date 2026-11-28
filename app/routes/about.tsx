@@ -6,7 +6,7 @@ import { SOCIALS, PERSONAL_INFO, CONTACT_INFO, SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/about")({
   loader: () => ({
-    socials: SOCIALS,
+    socials: Object.values(SOCIALS).filter((s) => s.label !== "GitHub" && s.label !== "YouTube"),
     personal: PERSONAL_INFO,
     contact: CONTACT_INFO,
   }),
@@ -57,7 +57,7 @@ function AboutPage() {
             <p className="text-foreground/60 text-xs uppercase tracking-wider mb-2">Core Competencies</p>
             <ul className="text-foreground/80 space-y-1 text-sm">
               {personal.coreCompetencies.map((comp, idx) => (
-                <li key={idx} className="flex items-start gap-2">
+                <li key={idx} className="flex items-center gap-2">
                   <span className="text-primary flex-shrink-0 size-3 rounded bg-primary/10 p-1">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -72,12 +72,14 @@ function AboutPage() {
                       />
                     </svg>
                   </span>
-                  <span>{comp}</span>
+                  <span className="text-foreground">{comp}</span>
                 </li>
               ))}
             </ul>
           </div>
         </div>
+
+        <DottedSeparator className="my-8" />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
           <div className="p-4 rounded-lg bg-neutral-50/50 backdrop-blur-sm">
