@@ -61,7 +61,7 @@ const workItems: WorkItem[] = [
     boxClassName: "bg-linear-to-b from-emerald-400 to-emerald-600 ring-offset-emerald-500",
   },
   {
-    href: "/static/files/zaid-hassan-resume.pdf",
+    href: "/zaid-hassan-resume.pdf",
     domain: "zaid-hassan-resume.pdf",
     title: "Hiring / Freelance",
     description: "Open to projects & partnerships · Remote.",
