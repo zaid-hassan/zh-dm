@@ -3,6 +3,7 @@ import {
   IconArrowUpRight,
   IconBrandGithub,
   IconBrandLinkedin,
+  IconBrandX,
 } from "@tabler/icons-react";
 import { Subheading } from "./subheading";
 import { Box } from "./box";
@@ -37,11 +38,15 @@ export const Reach = ({ youtube }: { youtube: YouTubeData | null }) => {
       boxClassName:
         "bg-linear-to-b from-neutral-600 to-neutral-900 ring-offset-neutral-800",
       icon: <IconBrandGithub className={iconClassName} />,
-      primary: { value: "2.1K+", label: "followers" },
+      primary: { value: "150+", label: "repositories" },
       secondary: [
         {
-          value: "150+",
-          label: "repos",
+          value: "80+",
+          label: "stars earned",
+        },
+        {
+          value: "15",
+          label: "contributors",
         },
       ],
     },
@@ -53,11 +58,35 @@ export const Reach = ({ youtube }: { youtube: YouTubeData | null }) => {
       boxClassName:
         "bg-linear-to-b from-[#0A66C2] to-[#004182] ring-offset-[#004182]",
       icon: <IconBrandLinkedin className={iconClassName} />,
-      primary: { value: "4.8K+", label: "followers" },
+      primary: { value: "3.4%", label: "avg engagement" },
       secondary: [
         {
-          value: "3.4%",
-          label: "avg engagement",
+          value: "4.8K+",
+          label: "connections",
+        },
+        {
+          value: "50+",
+          label: "posts/year",
+        },
+      ],
+    },
+    {
+      title: "X",
+      handle: SOCIALS.x.handle,
+      href: SOCIALS.x.href,
+      action: "Visit profile",
+      boxClassName:
+        "bg-linear-to-b from-neutral-800 to-neutral-950 ring-offset-neutral-900",
+      icon: <IconBrandX className={iconClassName} />,
+      primary: { value: "1.2K+", label: "followers" },
+      secondary: [
+        {
+          value: "800+",
+          label: "posts",
+        },
+        {
+          value: "4.1%",
+          label: "engagement rate",
         },
       ],
     },

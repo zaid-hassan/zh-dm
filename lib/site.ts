@@ -22,6 +22,11 @@ export const SOCIALS = {
     handle: "zaidhassan4",
     href: "https://in.linkedin.com/in/zaidhassan4",
   },
+  x: {
+    label: "X",
+    handle: "thezaidhassan",
+    href: "https://x.com/thezaidhassan",
+  },
   email: {
     label: "Email",
     handle: "zaidhassan251@gmail.com",
