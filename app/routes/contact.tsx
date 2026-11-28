@@ -4,6 +4,7 @@ import Container from "@/components/container";
 import { Subheading } from "@/components/subheading";
 import { CONTACT_INFO, SITE_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { X } from "lucide-react";
 
 export type ContactFormField = {
   name: string;
@@ -47,11 +48,6 @@ export const Route = createFileRoute("/contact")({
   component: ContactPage,
 });
 
-type ContactPageProps = {
-  contact: typeof CONTACT_INFO;
-  subjectOptions: DefaultSubjectOptions[];
-};
-
 function handleFormSubmit(
   e: React.FormEvent,
   formData: FormData,
@@ -83,7 +79,8 @@ function handleFormSubmit(
   (e.target as HTMLFormElement).reset();
 }
 
-export function ContactPage({ contact, subjectOptions }: ContactPageProps) {
+export function ContactPage() {
+  const { contact, subjectOptions } = Route.useLoaderData();
   const [submitting, setSubmitting] = React.useState(false);
   const [showSuccess, setShowSuccess] = React.useState(false);
 
@@ -95,21 +92,6 @@ export function ContactPage({ contact, subjectOptions }: ContactPageProps) {
         <p className="text-foreground pt-4 text-base">
           Have a project in mind? I'm always open to discussing new opportunities, whether it's a full campaign strategy, optimization of existing efforts, or just a second opinion on your marketing approach.
         </p>
-
-        {showSuccess && (
-          <div className="bg-primary/10 border border-primary/20 rounded-lg p-6 mb-8 text-center">
-            <p className="text-primary">Message sent successfully!</p>
-            <p className="text-foreground/60 mt-2">
-              I'll get back to you within 2 business days. Thank you for reaching out.
-            </p>
-            <button
-              onClick={() => setShowSuccess(false)}
-              className="mt-4 inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-primary bg-white rounded-md hover:bg-primary/5 transition-colors"
-            >
-              Close
-            </button>
-          </div>
-        )}
 
         <form
           onSubmit={(e) => handleFormSubmit(e, new FormData(e.target as HTMLFormElement), ({ success }) => setShowSuccess(success))}
@@ -222,6 +204,58 @@ export function ContactPage({ contact, subjectOptions }: ContactPageProps) {
           </ul>
         </div>
       </Container>
+
+      {showSuccess && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="success-title"
+        >
+          <div
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm animate-fade-in"
+            onClick={() => setShowSuccess(false)}
+            aria-hidden="true"
+          />
+          <div className="relative z-10 w-full max-w-md bg-white rounded-xl shadow-2xl p-8 text-center animate-slide-up">
+            <button
+              onClick={() => setShowSuccess(false)}
+              className="absolute top-4 right-4 text-foreground/40 hover:text-foreground transition-colors"
+              aria-label="Close"
+            >
+              <X className="size-5" />
+            </button>
+            <div className="mx-auto mb-4 w-16 h-16 rounded-full bg-green-100 flex items-center justify-center">
+              <svg
+                className="size-8 text-green-600"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M5 13l4 4L19 7"
+                />
+              </svg>
+            </div>
+            <h2 id="success-title" className="text-2xl font-bold text-foreground mb-2">
+              Message Sent!
+            </h2>
+            <p className="text-foreground/60 mb-6">
+              I'll get back to you within 2 business days. Thank you for reaching out.
+            </p>
+            <button
+              onClick={() => setShowSuccess(false)}
+              className="px-6 py-2.5 rounded-lg bg-primary text-white font-medium hover:bg-primary/90 transition-colors"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

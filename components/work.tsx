@@ -8,6 +8,11 @@ import { Box } from "./box";
 import { Subheading } from "./subheading";
 import { cn } from "@/lib/utils";
 import Container from "./container";
+import {
+  IconCalendarEvent,
+  IconChartPpf,
+  IconBrandLinkedin,
+} from "@tabler/icons-react";
 import { getAllCaseStudies, getCaseStudy } from "@/lib/work";
 
 export const LogoSVGNew = ({ className }: { className?: string }) => {
@@ -80,20 +85,7 @@ const workItems: WorkItem[] = [
     description: "1-on-1 marketing strategy calls for founders and marketers.",
     details:
       "Book a paid consultation to discuss your marketing challenges, get a second opinion on your strategy, or plan your next campaign.",
-    icon: (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="currentColor"
-        className={iconClassName}
-      >
-        <path
-          d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
-        />
-      </svg>
-    ),
+    icon: <IconCalendarEvent className={iconClassName} />,
     boxClassName: "bg-linear-to-b from-blue-400 to-blue-600 ring-offset-blue-500",
   },
   {
@@ -103,20 +95,7 @@ const workItems: WorkItem[] = [
     description: "Done-for-you paid media management and optimization.",
     details:
       "I manage Meta Ads, Google Ads, and LinkedIn campaigns end-to-end — from strategy and creative direction to optimization and reporting.",
-    icon: (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="currentColor"
-        className={iconClassName}
-      >
-        <path
-          d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
-        />
-      </svg>
-    ),
+    icon: <IconChartPpf className={iconClassName} />,
     boxClassName: "bg-linear-to-b from-orange-400 to-orange-600 ring-offset-orange-500",
   },
   {
@@ -126,20 +105,7 @@ const workItems: WorkItem[] = [
     description: "Daily posts on marketing strategy, paid ads, and growth.",
     details:
       "Follow for practical insights on performance marketing, customer acquisition, funnel optimization, and real campaign breakdowns.",
-    icon: (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="currentColor"
-        className={iconClassName}
-      >
-        <path
-          d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
-        />
-      </svg>
-    ),
+    icon: <IconBrandLinkedin className={iconClassName} />,
     boxClassName: "bg-linear-to-b from-[#0A66C2] to-[#004182] ring-offset-[#004182]",
   },
 ];
@@ -151,7 +117,7 @@ export const Work = () => {
 
   return (
     <Container>
-      <section>
+      <section className="pt-4">
         <Subheading>Things I do</Subheading>
         <ul className="mt-4 flex flex-col gap-2 md:gap-1">
           {workItems.map((item) => (
