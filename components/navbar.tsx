@@ -4,17 +4,12 @@ import { GENERAL_VARIANT, SPRING_CONFIG } from "@/lib/motion-config";
 import { Link, useLocation } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 import { DottedUnderline } from "./dotted-underline";
+import { NAV_LINKS, PERSONAL_INFO } from "@/lib/site";
 
 function isActivePath(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
 }
-
-const links = [
-  { title: "Home", href: "/" },
-  { title: "Blog", href: "/blog" },
-  { title: "Sponsor", href: "/sponsor" },
-];
 
 export const Navbar = () => {
   const pathname = useLocation({ select: (location) => location.pathname });
@@ -30,21 +25,18 @@ export const Navbar = () => {
           transition={SPRING_CONFIG}
           className="rounded-md bg-white shadow-md"
         >
-          <img
-            src="https://assets.aceternity.com/avatars/manu.webp"
-            alt=""
-            width={40}
-            height={40}
-            className="aspect-square size-6 rounded-md shadow-2xl"
-          />
+          <div className="aspect-square size-6 rounded-md shadow-2xl bg-primary flex items-center justify-center">
+            <span className="text-white text-sm font-bold">
+              {PERSONAL_INFO.name.charAt(0)}
+            </span>
+          </div>
         </motion.div>
         <h1 className="text-foreground text-xl font-medium tracking-tight md:text-2xl">
-          Manu Arora <span className="text-foreground/50 font-normal">aka</span>{" "}
-          <span className="font-normal italic">Paaji</span>
+          {PERSONAL_INFO.name}
         </h1>
       </div>
       <div className="flex items-center gap-4">
-        {links.map((link) => {
+        {NAV_LINKS.map((link) => {
           const active = isActivePath(pathname, link.href);
           return (
             <Link

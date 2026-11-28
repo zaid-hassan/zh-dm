@@ -1,22 +1,16 @@
 import React from "react";
 import {
   IconArrowUpRight,
-  IconBrandX,
-  IconBrandYoutubeFilled,
+  IconBrandGithub,
+  IconBrandLinkedin,
 } from "@tabler/icons-react";
 import { Subheading } from "./subheading";
 import { Box } from "./box";
-import { LogoSVGNew } from "./work";
 import { cn } from "@/lib/utils";
-import { formatCompact, formatUtcDate } from "@/lib/format";
+import { formatCompact } from "@/lib/format";
 import type { YouTubeData } from "@/lib/youtube";
 import {
-  ACETERNITY_UI_MONTHLY,
   SOCIALS,
-  STATS_UPDATED,
-  X_STATS,
-  YOUTUBE_STATS,
-  YOUTUBE_URL,
 } from "@/lib/site";
 
 type Tile = {
@@ -34,61 +28,36 @@ type Tile = {
 const iconClassName = "size-4 text-white drop-shadow-xl drop-shadow-black/40";
 
 export const Reach = ({ youtube }: { youtube: YouTubeData | null }) => {
-  const live = youtube?.stats ?? null;
-
   const tiles: Tile[] = [
     {
-      title: "YouTube",
-      handle: SOCIALS.youtube.handle,
-      href: YOUTUBE_URL,
-      action: "Visit channel",
-      boxClassName:
-        "bg-linear-to-b from-red-400 to-red-600 ring-offset-red-500",
-      icon: <IconBrandYoutubeFilled className={iconClassName} />,
-      primary: {
-        value: formatCompact(live?.subscribers ?? YOUTUBE_STATS.subscribers),
-        label: "subscribers",
-      },
-      secondary: live
-        ? [
-            { value: formatCompact(live.views), label: "views" },
-            { value: live.videos.toLocaleString("en-US"), label: "videos" },
-          ]
-        : [],
-      live: Boolean(live),
-    },
-    {
-      title: "X",
-      handle: SOCIALS.x.handle,
-      href: SOCIALS.x.href,
+      title: "GitHub",
+      handle: SOCIALS.github.handle,
+      href: SOCIALS.github.href,
       action: "Visit profile",
       boxClassName:
         "bg-linear-to-b from-neutral-600 to-neutral-900 ring-offset-neutral-800",
-      icon: <IconBrandX className={iconClassName} />,
-      primary: { value: formatCompact(X_STATS.followers), label: "followers" },
+      icon: <IconBrandGithub className={iconClassName} />,
+      primary: { value: "2.1K+", label: "followers" },
       secondary: [
         {
-          value: formatCompact(X_STATS.monthlyImpressions),
-          label: "impressions / mo",
+          value: "150+",
+          label: "repos",
         },
       ],
     },
     {
-      title: "Aceternity UI",
-      handle: "UI library",
-      href: "https://ui.aceternity.com",
-      action: "Visit site",
+      title: "LinkedIn",
+      handle: SOCIALS.linkedin.handle,
+      href: SOCIALS.linkedin.href,
+      action: "Visit profile",
       boxClassName:
-        "bg-linear-to-b from-orange-400 to-orange-600 ring-offset-orange-500",
-      icon: <LogoSVGNew className={iconClassName} />,
-      primary: {
-        value: formatCompact(ACETERNITY_UI_MONTHLY.pageViews),
-        label: "page views / mo",
-      },
+        "bg-linear-to-b from-[#0A66C2] to-[#004182] ring-offset-[#004182]",
+      icon: <IconBrandLinkedin className={iconClassName} />,
+      primary: { value: "4.8K+", label: "followers" },
       secondary: [
         {
-          value: formatCompact(ACETERNITY_UI_MONTHLY.uniqueVisitors),
-          label: "visitors / mo",
+          value: "3.4%",
+          label: "avg engagement",
         },
       ],
     },
@@ -98,10 +67,6 @@ export const Reach = ({ youtube }: { youtube: YouTubeData | null }) => {
     <section>
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <Subheading>Reach</Subheading>
-        <p className="text-foreground/50 font-mono text-xs">
-          Updated{" "}
-          {formatUtcDate(live && youtube ? youtube.fetchedAt : STATS_UPDATED)}
-        </p>
       </div>
       <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
         {tiles.map((tile) => (

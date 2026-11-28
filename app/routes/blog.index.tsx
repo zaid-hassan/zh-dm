@@ -10,11 +10,11 @@ export const Route = createFileRoute("/blog/")({
   loader: () => getPosts(),
   head: () => ({
     meta: [
-      { title: pageTitle("Blog - Manu Arora") },
+      { title: pageTitle("Blog - Zaid Hassan") },
       {
         name: "description",
         content:
-          "Notes on software, design engineering, freelancing, and things I learn while building.",
+          "Notes on digital marketing, performance marketing, customer acquisition, and things I learn while building marketing systems.",
       },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/blog` }],
@@ -30,8 +30,9 @@ function BlogPage() {
       <Container className="min-h-screen">
         <Subheading className="mt-4">My thoughts on things</Subheading>
         <p className="text-foreground pt-4 text-base">
-          I occasionally write here and talk about things that I want to share
-          on my personal space.
+          I occasionally write here about digital marketing, performance
+          marketing, customer acquisition, and things I learn while building
+          marketing systems.
         </p>
 
         <BlogIndex posts={posts} />

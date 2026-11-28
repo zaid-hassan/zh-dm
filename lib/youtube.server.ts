@@ -1,4 +1,4 @@
-import { FEATURED_VIDEOS, YOUTUBE_CHANNEL_ID } from "./site";
+import { YOUTUBE_CHANNEL_ID } from "./site";
 
 export type YouTubeVideo = {
   id: string;
@@ -119,10 +119,7 @@ async function load(): Promise<YouTubeData> {
   }
 }
 
-const withFeatured = (data: YouTubeData): YouTubeData =>
-  data.videos.length
-    ? data
-    : { ...data, videos: FEATURED_VIDEOS, featured: true };
+const withFeatured = (data: YouTubeData): YouTubeData => data;
 
 export function getYouTubeData(): Promise<YouTubeData> {
   if (cache && cache.expires > Date.now())

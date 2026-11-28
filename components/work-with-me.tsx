@@ -38,10 +38,10 @@ export const WorkWithMe = () => {
 
   const work: WorkItem[] = [
     {
-      title: "Consultation",
-      description: "Get on a paid call with me to discuss your things.",
+      title: "Strategy Consultation",
+      description: "Get on a call to discuss your marketing strategy and growth opportunities.",
       type: "link",
-      href: "https://cal.com/manu-arora-lacvgj/hour",
+      href: "https://cal.com/zaid-hassan/strategy",
       boxClassName:
         "bg-linear-to-b from-blue-400 to-blue-600 ring-offset-blue-500",
       skeleton: (
@@ -49,10 +49,10 @@ export const WorkWithMe = () => {
       ),
     },
     {
-      title: "Hire me and my team",
-      description: "Let's build a world class website for your business.",
+      title: "Performance Marketing Services",
+      description: "Hire me to manage and optimize your paid media campaigns.",
       type: "link",
-      href: "https://aceternity.com",
+      href: "mailto:zaidhassan251@gmail.com",
       boxClassName:
         "bg-linear-to-b from-orange-400 to-orange-600 ring-offset-orange-500",
       skeleton: (
@@ -60,10 +60,10 @@ export const WorkWithMe = () => {
       ),
     },
     {
-      title: "Sponsor my video",
-      description: "Get your brand in front of my audience.",
+      title: "Contact",
+      description: "Reach out for inquiries, partnerships, or just to say hello.",
       type: "copyEmail",
-      email: "manu@aceternity.com",
+      email: "zaidhassan251@gmail.com",
       boxClassName:
         "bg-linear-to-b from-emerald-400 to-emerald-600 ring-offset-emerald-500",
       skeleton: (

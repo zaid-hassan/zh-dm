@@ -1,31 +1,26 @@
 import React from "react";
 import { LinkPreview } from "./link-preview";
+import { SOCIALS } from "@/lib/site";
 
 export const Header = () => {
   return (
     <div>
       <p className="text-foreground pt-4 text-base text-pretty">
-        I make videos on{" "}
-        <LinkPreview url="https://www.youtube.com/@manuarora">
-          YouTube
-        </LinkPreview>{" "}
-        about design engineering and building beautiful interfaces with AI. Most
-        days, I'm shipping new components to{" "}
-        <LinkPreview url="https://ui.aceternity.com">Aceternity UI</LinkPreview>{" "}
-        or adding sites to{" "}
-        <span className="whitespace-nowrap">
-          <LinkPreview url="https://vibrant.design">Vibrant</LinkPreview>,
-        </span>{" "}
-        my collection of the best-looking websites on the internet.
+        I'm a digital marketing professional based in Ranchi, specializing in
+        performance marketing, customer acquisition, and social media management.
+        I help businesses grow through data-driven paid media strategies, content
+        systems, and outbound experiments.
       </p>
       <p className="text-foreground pt-4 text-base text-pretty">
-        Need a website built? My studio{" "}
-        <LinkPreview url="https://aceternity.com">Aceternity</LinkPreview> does
-        that. Want a second pair of eyes on your product?{" "}
-        <LinkPreview url="https://cal.com/manu-arora-lacvgj/hour">
-          Book a call
-        </LinkPreview>{" "}
-        with me.
+        Want to discuss a project or get a second opinion on your marketing
+        approach?{" "}
+        <a
+          href={SOCIALS.email.href}
+          className="text-primary hover:underline font-medium"
+        >
+          Get in touch
+        </a>
+        .
       </p>
     </div>
   );

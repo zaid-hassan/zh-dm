@@ -4,44 +4,19 @@ import { Subheading } from "./subheading";
 export const Companies = () => {
   const companies = [
     {
-      title: "Cursor",
-      description: "AI first code editor and development environment.",
+      title: "Real Estate Developer",
+      description: "Residential project marketing and lead generation.",
       icon: "/static/images/companies/cursor.png",
     },
     {
-      title: "Figma",
-      description: "Collaborative design and prototyping platform.",
+      title: "Lifestyle Brand",
+      description: "Social media management and community growth.",
       icon: "/static/images/companies/figma.png",
     },
     {
-      title: "Replit",
-      description: "AI-powered platform to build and ship software.",
+      title: "Marketing Agency",
+      description: "B2B outbound experiments and client acquisition.",
       icon: "/static/images/companies/replit.png",
-    },
-    {
-      title: "Neon",
-      description: "Fast Postgres Databases for Teams and Agents.",
-      icon: "/static/images/companies/neon.png",
-    },
-    {
-      title: "Strapi",
-      description: "Open-Source headless CMS for apps.",
-      icon: "/static/images/companies/strapi.png",
-    },
-    {
-      title: "Hostinger",
-      description: "Web hosting and domains platform.",
-      icon: "/static/images/companies/hostinger.png",
-    },
-    {
-      title: "Posthog",
-      description: "Open-Source product analytics platform.",
-      icon: "/static/images/companies/posthog.png",
-    },
-    {
-      title: "Fireworks",
-      description: "Open-source AI models at blazing speed.",
-      icon: "/static/images/companies/fireworks.png",
     },
   ];
   return (

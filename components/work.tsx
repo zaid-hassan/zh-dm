@@ -1,13 +1,13 @@
-import React, { useId, useState } from "react";
+import React, { useId, useState, useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   IconArrowUpRight,
-  IconBrandYoutube,
   IconChevronDown,
 } from "@tabler/icons-react";
 import { Box } from "./box";
 import { Subheading } from "./subheading";
 import { cn } from "@/lib/utils";
+import { getAllCaseStudies, getCaseStudy } from "@/lib/work";
 
 export const LogoSVGNew = ({ className }: { className?: string }) => {
   return (
@@ -73,67 +73,73 @@ const iconClassName = "size-4 text-white drop-shadow-xl drop-shadow-black/40";
 
 const workItems: WorkItem[] = [
   {
-    href: "https://aceternity.com",
-    domain: "aceternity.com",
-    title: "Aceternity",
-    description: "Design + Dev studio for startups and enterprises.",
+    href: "https://cal.com/zaid-hassan/strategy",
+    domain: "cal.com/zaid-hassan",
+    title: "Strategy Consultation",
+    description: "1-on-1 marketing strategy calls for founders and marketers.",
     details:
-      "A website development company that builds exceptionally good-looking, high-performance custom websites for startups and enterprises.",
-    banner: "/static/images/projects/aceternity.webp",
-    icon: <LogoSVGNew className={iconClassName} />,
-    boxClassName: "",
-  },
-  {
-    href: "https://ui.aceternity.com",
-    domain: "ui.aceternity.com",
-    title: "Aceternity UI",
-    description: "Component library for modern websites.",
-    details:
-      "A React component library with 200+ copy-paste components, blocks, and landing page templates built with Tailwind CSS and Motion.",
-    banner: "/static/images/projects/aceternity-ui.webp",
-    icon: <LogoSVGNew className={iconClassName} />,
-    boxClassName:
-      "bg-linear-to-b from-orange-400 to-orange-600 ring-offset-orange-500",
-  },
-  {
-    href: "https://ai.aceternity.com",
-    domain: "acebuilder.ai",
-    title: "Acebuilder",
-    description: "AI landing page builder with exportable code.",
-    details:
-      "Describe your page, generate it with production-grade React and Tailwind components from Aceternity UI, and download the full source code. No lock-in.",
-    banner: "/static/images/projects/acebuilder.webp",
+      "Book a paid consultation to discuss your marketing challenges, get a second opinion on your strategy, or plan your next campaign.",
     icon: (
-      <img
-        src="/acebuilder-light.png"
-        alt=""
-        className="size-4 drop-shadow-xl drop-shadow-black/40 invert"
-      />
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        className={iconClassName}
+      >
+        <path
+          d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+        />
+      </svg>
     ),
-    boxClassName:
-      "bg-linear-to-b from-emerald-400 to-emerald-600 ring-offset-emerald-500",
+    boxClassName: "bg-linear-to-b from-blue-400 to-blue-600 ring-offset-blue-500",
   },
   {
-    href: "https://vibrant.design",
-    domain: "vibrant.design",
-    title: "Vibrant",
-    description: "Curated website, section and UI design inspiration.",
+    href: "mailto:zaidhassan251@gmail.com",
+    domain: "zaidhassan251@gmail.com",
+    title: "Performance Marketing Services",
+    description: "Done-for-you paid media management and optimization.",
     details:
-      "Curated website, section, launch-video and UI design inspiration from the best of the internet.",
-    banner: "/static/images/projects/vibrant.webp",
-    icon: <VibrantLogo className={iconClassName} />,
-    boxClassName:
-      "bg-linear-to-b from-[#5B92FF] to-[#3074FE] ring-offset-[#3074FE]",
+      "I manage Meta Ads, Google Ads, and LinkedIn campaigns end-to-end — from strategy and creative direction to optimization and reporting.",
+    icon: (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        className={iconClassName}
+      >
+        <path
+          d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+        />
+      </svg>
+    ),
+    boxClassName: "bg-linear-to-b from-orange-400 to-orange-600 ring-offset-orange-500",
   },
   {
-    href: "https://youtube.com/@manuarora",
-    domain: "youtube.com/@manuarora",
-    title: "YouTube",
-    description: "I talk about design engineering and SaaS.",
+    href: "https://in.linkedin.com/in/zaidhassan4",
+    domain: "linkedin.com/in/zaidhassan4",
+    title: "LinkedIn Content",
+    description: "Daily posts on marketing strategy, paid ads, and growth.",
     details:
-      "I'm a design engineer, solo founder of Aceternity UI, and the guy who somehow turned CSS animations into a business.",
-    icon: <IconBrandYoutube className={iconClassName} />,
-    boxClassName: "bg-linear-to-b from-red-400 to-red-600 ring-offset-red-500",
+      "Follow for practical insights on performance marketing, customer acquisition, funnel optimization, and real campaign breakdowns.",
+    icon: (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        className={iconClassName}
+      >
+        <path
+          d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+        />
+      </svg>
+    ),
+    boxClassName: "bg-linear-to-b from-[#0A66C2] to-[#004182] ring-offset-[#004182]",
   },
 ];
 
@@ -155,6 +161,10 @@ export const Work = () => {
               setOpen((current) => (current === item.href ? null : item.href))
             }
           />
+        ))}
+
+        {open && getAllCaseStudies().map((cs) => (
+          <CaseStudyExpandable caseStudy={cs} open={open === cs.slug} onToggle={() => setOpen((c) => (c === cs.slug ? null : cs.slug))} />
         ))}
       </ul>
     </section>
@@ -188,10 +198,7 @@ const WorkRow = ({
           <span className="text-foreground group-hover:text-primary shrink-0 font-medium transition-colors duration-150">
             {item.title}
           </span>
-          <span
-            aria-hidden
-            className="hidden size-1 shrink-0 rounded-full bg-neutral-200 md:block"
-          />
+          <span aria-hidden className="hidden size-1 rounded-full bg-neutral-200 md:block" />
           <span className="text-foreground/70 text-pretty">
             {item.description}
           </span>
@@ -230,20 +237,8 @@ const WorkRow = ({
             <div className="flex flex-col gap-4 pt-3 pb-5 md:pl-12">
               {item.banner ? (
                 <motion.div
-                  initial={
-                    reduceMotion
-                      ? false
-                      : {
-                          clipPath: "inset(0% 0% 100% 0% round 12px)",
-                          scale: 1.04,
-                          filter: "blur(6px)",
-                        }
-                  }
-                  animate={{
-                    clipPath: "inset(0% 0% 0% 0% round 12px)",
-                    scale: 1,
-                    filter: "blur(0px)",
-                  }}
+                  initial={reduceMotion ? false : { clipPath: "inset(0% 0% 100% 0% round 12px)", scale: 1.04, filter: "blur(6px)" }}
+                  animate={{ clipPath: "inset(0% 0% 0% 0% round 12px)", scale: 1, filter: "blur(0px)" }}
                   transition={{ duration: 0.6, ease: EASE_OUT, delay: 0.05 }}
                   className="relative overflow-hidden rounded-xl shadow-md shadow-black/10"
                 >
@@ -281,5 +276,189 @@ const WorkRow = ({
         ) : null}
       </AnimatePresence>
     </li>
+  );
+};
+
+type CaseStudyExpandableProps = {
+  caseStudy: ReturnType<typeof getCaseStudy> | undefined;
+  open: boolean;
+  onToggle: () => void;
+};
+
+const CaseStudyExpandable = ({
+  caseStudy,
+  open,
+  onToggle,
+}: CaseStudyExpandableProps) => {
+  if (!caseStudy) return null;
+
+  return (
+    <li>
+      <button
+        type="button"
+        id={`${caseStudy.slug}-trigger`}
+        aria-expanded={open}
+        aria-controls={`${caseStudy.slug}-panel`}
+        onClick={onToggle}
+        className="group -mx-2 flex w-[calc(100%+1rem)] cursor-pointer items-center gap-4 rounded-lg px-2 py-2 text-left transition-colors duration-150 hover:bg-black/[0.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--primary) bg-neutral-50"
+      >
+        <span className="text-foreground group-hover:text-primary shrink-0 font-medium transition-colors duration-150">
+          {caseStudy.title}
+        </span>
+        <span aria-hidden className="hidden size-1 rounded-full bg-neutral-200 md:block" />
+        <span className="text-foreground/70 text-pretty">
+          {caseStudy.industry}
+        </span>
+        <IconChevronDown
+          aria-hidden
+          className={cn(
+            "text-foreground/40 group-hover:text-primary size-4 shrink-0 transition-[rotate,color] duration-200 ease-out",
+            open && "text-primary rotate-180",
+          )}
+        />
+      </button>
+
+      <AnimatePresence initial={false}>
+        {open && caseStudy ? (
+          <CaseStudyDetail caseStudy={caseStudy} />
+        ) : null}
+      </AnimatePresence>
+    </li>
+  );
+};
+
+const CaseStudyDetail = ({ caseStudy }: { caseStudy: ReturnType<typeof getCaseStudy> | undefined }) => {
+  if (!caseStudy) return null;
+  const id = useId();
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <motion.div
+      id={`${id}-panel`}
+      role="region"
+      aria-labelledby={`${id}-trigger`}
+      initial={{ height: 0, opacity: 0 }}
+      animate={{
+        height: "auto",
+        opacity: 1,
+        transition: {
+          height: { type: "spring", duration: 0.45, bounce: 0 },
+          opacity: { duration: 0.2, ease: EASE_OUT },
+        },
+      }}
+      exit={{
+        height: 0,
+        opacity: 0,
+        transition: { duration: 0.22, ease: EASE_OUT },
+      }}
+      className="overflow-hidden"
+    >
+      <div className="flex flex-col gap-4 pt-3 pb-5 md:pl-12">
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
+          <div>
+            <p className="text-foreground/60 text-xs uppercase tracking-wider mb-2">Industry</p>
+            <p className="text-primary font-medium">{caseStudy.industry}</p>
+          </div>
+          <div>
+            <p className="text-foreground/60 text-xs uppercase tracking-wider mb-2">Date</p>
+            <p className="text-primary font-medium">{caseStudy.date}</p>
+          </div>
+          <div>
+            <p className="text-foreground/60 text-xs uppercase tracking-wider mb-2">Type</p>
+            <p className="text-primary font-medium">{caseStudy.type}</p>
+          </div>
+          <div>
+            <p className="text-foreground/60 text-xs uppercase tracking-wider mb-2">Role</p>
+            <p className="text-primary font-medium">{caseStudy.role}</p>
+          </div>
+        </div>
+
+        <h3 className="text-primary pt-3 font-medium tracking-tight mb-4">Objective</h3>
+        <p className="text-foreground/80 text-sm leading-relaxed">
+          {caseStudy.objective}
+        </p>
+
+        <h3 className="text-primary pt-3 font-medium tracking-tight mb-4">Strategy</h3>
+        <p className="text-foreground/80 text-sm leading-relaxed">
+          {caseStudy.strategy}
+        </p>
+
+        {caseStudy.execution && (
+          <div>
+            <h3 className="text-primary pt-3 font-medium tracking-tight mb-4">Execution</h3>
+            <p className="text-foreground/80 text-sm leading-relaxed">
+              {caseStudy.execution}
+            </p>
+          </div>
+        )}
+
+        <div>
+          <h3 className="text-primary pt-3 font-medium tracking-tight mb-4">Channels</h3>
+          <p className="text-foreground/80 text-sm leading-relaxed">
+            {caseStudy.channels.join(", ")}
+          </p>
+        </div>
+
+        {caseStudy.metrics.length > 0 && (
+          <div className="grid grid-cols-2 gap-2">
+            <h3 className="text-primary pt-3 font-medium tracking-tight mb-2">Metrics</h3>
+            {caseStudy.metrics.map((metric, idx) => (
+              <div key={idx} className="flex items-center gap-2">
+                <span className="text-foreground/60 text-xs flex-0">
+                  {metric.label}:&nbsp;
+                </span>
+                <span className="text-primary font-medium">{metric.value}</span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        <div>
+          <h3 className="text-primary pt-3 font-medium tracking-tight mb-4">Results</h3>
+          <p className="text-foreground/80 text-sm leading-relaxed">
+            {caseStudy.results}
+          </p>
+        </div>
+
+        <div>
+          <h3 className="text-primary pt-3 font-medium tracking-tight mb-4">Learnings</h3>
+          <p className="text-foreground/80 text-sm leading-relaxed">
+            {caseStudy.learnings}
+          </p>
+        </div>
+
+        <div>
+          <h3 className="text-primary pt-3 font-medium tracking-tight mb-4">Improvements</h3>
+          <p className="text-foreground/80 text-sm leading-relaxed">
+            {caseStudy.improvements}
+          </p>
+        </div>
+
+        <div>
+          <h3 className="text-primary pt-3 font-medium tracking-tight mb-4">Tags</h3>
+          <p className="text-foreground/80 text-sm leading-relaxed">
+            {caseStudy.tags.join(", ")}
+          </p>
+        </div>
+
+        <div className="mt-8 pt-8 border-t">
+          <a
+            href={`/work/${caseStudy.slug}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(
+              "group/visit inline-flex w-fit items-center gap-1 rounded-md bg-linear-to-b from-blue-400 to-blue-600 px-3 py-1.5 text-sm font-medium text-white shadow-sm ring-1 shadow-black/15 ring-white/25 transition-transform duration-150 ease-out ring-inset active:scale-[0.96]",
+            )}
+          >
+            Read full case study
+            <IconArrowUpRight
+              aria-hidden
+              className="size-3.5 transition-transform duration-200 ease-out group-hover/visit:translate-x-px group-hover/visit:-translate-y-px"
+            />
+          </a>
+        </div>
+      </div>
+    </motion.div>
   );
 };

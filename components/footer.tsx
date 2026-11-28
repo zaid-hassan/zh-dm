@@ -4,15 +4,11 @@ import { motion } from "motion/react";
 import {
   IconBrandGithub,
   IconBrandLinkedin,
-  IconBrandX,
-  IconBrandYoutube,
 } from "@tabler/icons-react";
 import { LinkPreview } from "./link-preview";
 import { SOCIALS } from "@/lib/site";
 
 const socials = [
-  { ...SOCIALS.x, Icon: IconBrandX },
-  { ...SOCIALS.youtube, Icon: IconBrandYoutube },
   { ...SOCIALS.github, Icon: IconBrandGithub },
   { ...SOCIALS.linkedin, Icon: IconBrandLinkedin },
 ];
@@ -42,21 +38,16 @@ export const Footer = () => {
         </nav>
         <div className="flex flex-col items-center gap-1.5">
           <p className="text-foreground/40 text-center text-sm text-balance">
-            Built by yours truly. Here's the{" "}
-            <LinkPreview url="https://github.com/manuarora700/manuarora.in">
-              code
-            </LinkPreview>{" "}
-            and{" "}
-            <LinkPreview url="https://www.youtube.com/@manuarora">
-              video
-            </LinkPreview>{" "}
-            explaining it.
-          </p>
-          <p className="text-foreground/40 text-sm text-balance">
-            Website heavily inspired by{" "}
-            <LinkPreview url="https://designerdada.com">
-              Akash Bhadange
-            </LinkPreview>
+            Built by Zaid Hassan. Connect with me on{" "}
+            <a
+              href={SOCIALS.linkedin.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary hover:underline"
+            >
+              LinkedIn
+            </a>
+            .
           </p>
         </div>
       </footer>
