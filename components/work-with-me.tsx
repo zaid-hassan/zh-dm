@@ -75,11 +75,11 @@ const workItems: WorkItem[] = [
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
-export const WorkWithMe = () => {
+export const WorkWithMe = ({ id }: { id?: string }) => {
   const [open, setOpen] = useState<string | null>(null);
 
   return (
-    <section>
+    <section id={id}>
       <Subheading>Work with me</Subheading>
       <ul className="mt-4 flex flex-col gap-2 md:gap-1">
         {workItems.map((item) => (
@@ -108,6 +108,7 @@ const WorkRow = ({
 }) => {
   const id = useId();
   const reduceMotion = useReducedMotion();
+  const isHiring = item.title === "Hiring / Freelance";
 
   return (
     <li>
@@ -117,6 +118,7 @@ const WorkRow = ({
         aria-expanded={open}
         aria-controls={`${id}-panel`}
         onClick={onToggle}
+        data-hiring={isHiring ? "true" : "false"}
         className="group -mx-2 flex w-[calc(100%+1rem)] cursor-pointer items-center gap-4 rounded-lg px-2 py-2 text-left transition-colors duration-150 hover:bg-black/[0.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--primary)"
       >
         <Box className={cn("shrink-0", item.boxClassName)}>{item.icon}</Box>
