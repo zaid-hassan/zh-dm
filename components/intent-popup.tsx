@@ -31,7 +31,18 @@ export function IntentPopup() {
       if (option === "hire") {
         const workWithMeSection = document.getElementById("work-with-me");
         if (workWithMeSection) {
-          workWithMeSection.scrollIntoView({ behavior: "smooth" });
+          // Get navbar height for offset
+          const navbar = document.querySelector("header, nav, [role='banner']");
+          const navbarHeight = navbar ? navbar.getBoundingClientRect().height : 0;
+          
+          const targetPosition = workWithMeSection.getBoundingClientRect().top + window.scrollY - navbarHeight - 16;
+          
+          window.scrollTo({
+            top: Math.max(0, targetPosition),
+            behavior: "smooth",
+          });
+
+          // Wait for scroll to complete, then expand hiring card
           setTimeout(() => {
             const hiringButton = workWithMeSection.querySelector(
               'button[data-hiring="true"]'
@@ -39,7 +50,7 @@ export function IntentPopup() {
             if (hiringButton && hiringButton.getAttribute("aria-expanded") === "false") {
               hiringButton.click();
             }
-          }, 500);
+          }, 800);
         }
       } else if (option === "project") {
         window.location.href = "/contact";
